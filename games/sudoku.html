@@ -5,59 +5,77 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="description" content="Enter a Sudoku puzzle and solve it.">
-    <title>Sudoku</title>
+    <meta property="og:title" content="Sudoku Solver">
+    <meta property="og:description" content="Enter a Sudoku puzzle and solve it.">
+    <meta property="og:image" content="https://a5a7.github.io/img/a5a7.png">
+    <title>Sudoku Solver</title>
     <link rel="icon" href="../img/a5a7.png">
     <link rel="stylesheet" href="../css/root.css">
+    <script src="../lib/theme.js"></script>
     <style>
+        #gen-output {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
         #sudoku {
-            position: relative;
-            left: 50%;
-            top: 50%;
-            transform: translate(-50%, -50%);
             border-collapse: collapse;
+            margin: 2vh;
         }
 
         #sudoku td {
-            width: 30px;
-            height: 30px;
+            width: 36px;
+            height: 36px;
+            padding: 0;
             border: 1px solid var(--black);
         }
 
-        #sudoku td>input[type="number"] {
-            margin: 0 !important;
-            border-radius: 0 !important;
-            box-shadow: none !important;
-            outline: none;
+        #sudoku input {
+            width: 100%;
+            height: 100%;
+            margin: 0;
+            padding: 0;
+            border-radius: 0;
+            box-shadow: none;
             text-align: center;
             font-weight: 600;
             font-size: 20px;
-            padding: 0 !important;
         }
 
-        input::-webkit-outer-spin-button,
-        input::-webkit-inner-spin-button {
-            -webkit-appearance: none;
-            margin: 0;
+        #sudoku input:focus-visible {
+            outline-offset: -2px;
         }
 
-        .row-0,
-        .row-3,
-        .row-6 {
-            border-top: 4px solid var(--black) !important;
+        /* filled in by Solve or Hint */
+        #sudoku input.solved {
+            font-weight: 400;
+            color: var(--muted);
         }
 
-        .col-0,
-        .col-3,
-        .col-6 {
-            border-left: 4px solid var(--black) !important;
+        #sudoku input.conflict {
+            color: var(--red);
+            background-color: #ff141422;
         }
 
-        .col-8 {
-            border-right: 4px solid var(--black) !important;
+        #sudoku .row-0,
+        #sudoku .row-3,
+        #sudoku .row-6 {
+            border-top: 4px solid var(--black);
         }
 
-        .row-8 {
-            border-bottom: 4px solid var(--black) !important;
+        #sudoku .col-0,
+        #sudoku .col-3,
+        #sudoku .col-6 {
+            border-left: 4px solid var(--black);
+        }
+
+        #sudoku .col-8 {
+            border-right: 4px solid var(--black);
+        }
+
+        #sudoku .row-8 {
+            border-bottom: 4px solid var(--black);
         }
     </style>
 </head>
@@ -74,15 +92,33 @@
             <a href="../articles/index.html">
                 <div class="nav-button">Articles</div>
             </a>
-        </div>
-        <div id="page-header">
-            <h2 id="title">Sudoku</h2>
+            <h1 class="nav-title">Sudoku Solver</h1>
         </div>
         <div id="gen-container">
             <div id="gen-output"></div>
             <div id="gen-controls">
-                <input type="submit" value="Solve" id="solve">
+                <div class="row">
+                    <button id="solve">Solve</button>
+                    <button id="hint">Hint</button>
+                    <button id="check">Check</button>
+                </div>
+                <button id="clear">Clear</button>
                 <div class="status" id="status" role="status"></div>
+                <div>Type digits, and move with the arrow keys.</div>
+                <h3>Examples</h3>
+                <div class="row">
+                    <button id="easy">Easy</button>
+                    <button id="medium">Medium</button>
+                    <button id="hard">Hard</button>
+                </div>
+                <h3>As text</h3>
+                <label>81 characters, row by row, with . for an empty cell
+                    <input type="text" id="text" spellcheck="false" autocomplete="off">
+                </label>
+                <div class="row">
+                    <button id="load">Load</button>
+                    <button id="copy">Copy</button>
+                </div>
             </div>
         </div>
     </div>

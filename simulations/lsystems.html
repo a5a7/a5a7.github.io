@@ -5,9 +5,13 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="description" content="Draw fractals and plants from Lindenmayer system rules.">
+    <meta property="og:title" content="Lindenmayer Systems">
+    <meta property="og:description" content="Draw fractals and plants from Lindenmayer system rules.">
+    <meta property="og:image" content="https://a5a7.github.io/img/a5a7.png">
     <title>Lindenmayer Systems</title>
     <link rel="icon" href="../img/a5a7.png">
     <link rel="stylesheet" href="../css/root.css">
+    <script src="../lib/theme.js"></script>
 </head>
 
 <body>
@@ -22,37 +26,31 @@
             <a href="../articles/index.html">
                 <div class="nav-button">Articles</div>
             </a>
-        </div>
-        <div id="page-header">
-            <h2 id="title">Lindenmayer Systems</h2>
+            <h1 class="nav-title">Lindenmayer Systems</h1>
         </div>
         <div id="gen-container">
             <div id="gen-output"></div>
             <form id="gen-controls">
+                <label>Preset
+                    <select id="preset"></select>
+                </label>
                 <label for="lsystem-input">System</label>
-                <textarea name="lsystem-input" id="lsystem-input" style="overflow: hidden;">variables: X F
-constants: + - [ ]
-start: -X
-rules:
-X -> F+[[X]-X]-F[-FX]+X
-F -> FF
-translations:
-F -> draw 10
-X -> nothing
-+ -> rotate 25
-- -> rotate -25
-[ -> push-stack
-] -> pop-stack</textarea>
+                <textarea name="lsystem-input" id="lsystem-input" style="overflow: hidden;" spellcheck="false"></textarea>
+                <label>Angle: <output>25</output>°
+                    <input type="range" id="angle" min="0" max="180" step="0.1" value="25">
+                </label>
                 <label>Iterations
-                    <input type="number" name="iterations" id="iterations" min="1" max="8" value="6" required>
+                    <input type="number" name="iterations" id="iterations" min="1" max="16" value="6" required>
                 </label>
                 <button type="submit">Draw</button>
+                <div id="segments"></div>
                 <div class="status" id="status" role="status"></div>
                 <div>Not sure how this works? Check <a href="https://en.wikipedia.org/wiki/L-system">Wikipedia</a>.</div>
             </form>
         </div>
     </div>
     <script src="../lib/canvas.js"></script>
+    <script src="../lib/html.js"></script>
     <script src="../js/lsystems.js"></script>
 </body>
 

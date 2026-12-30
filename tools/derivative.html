@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Differentiate basic expressions in x and see the result in LaTeX.">
+    <meta property="og:title" content="Derivatives">
+    <meta property="og:description" content="Differentiate basic expressions in x and see the result in LaTeX.">
+    <meta property="og:image" content="https://a5a7.github.io/img/a5a7.png">
+    <title>Derivatives</title>
+    <link rel="icon" href="../img/a5a7.png">
+    <link rel="stylesheet" href="../css/root.css">
+    <script src="../lib/theme.js"></script>
+    <style>
+        #derivative-form {
+            width: min(600px, 90vw);
+            box-sizing: border-box;
+        }
+
+        /* long results scroll instead of overflowing */
+        #preview,
+        #out {
+            overflow-x: auto;
+        }
+    </style>
+</head>
+
+<body>
+    <div id="nav">
+        <a href="../index.html">
+            <div class="nav-main">a5a7</div>
+        </a>
+        <a href="../index.html#projects">
+            <div class="nav-button">Projects</div>
+        </a>
+        <a href="../articles/index.html">
+            <div class="nav-button">Articles</div>
+        </a>
+        <h1 class="nav-title">Derivatives</h1>
+    </div>
+    <div class="text">You are too lazy to calculate a ruthless derivative. You are justified.</div>
+    <div class="text">Write a function of x, like 3x^2 + sin(2x). You can use + - * / ^, e, pi, sin, cos, tan, exp,
+        ln, sqrt, and log(b, x) for the log of x in base b. Multiplication can be implied, as in 4x or 2(x + 1).
+    </div>
+    <form class="input-group" id="derivative-form">
+        <div class="input-title">Derivatives, but <span class="emph">basic</span></div>
+        <input type="text" id="exp" value="x^2 sin(x)" aria-label="f(x)" autocomplete="off" spellcheck="false">
+        <div id="preview"></div>
+        <div class="error" id="error" role="status"></div>
+        <button type="submit">Calculate!</button>
+        <div id="out"></div>
+    </form>
+    <script src="../lib/html.js"></script>
+    <script src="../lib/mathjax.js"></script>
+    <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+    <script src="../lib/math.js"></script>
+    <script src="../js/derivative.js"></script>
+</body>
+
+</html>

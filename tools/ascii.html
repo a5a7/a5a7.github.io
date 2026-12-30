@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Turn your webcam feed into live ASCII art.">
+    <meta property="og:title" content="ASCII Art">
+    <meta property="og:description" content="Turn your webcam feed into live ASCII art.">
+    <meta property="og:image" content="https://a5a7.github.io/img/a5a7.png">
+    <title>ASCII Art</title>
+    <link rel="icon" href="../img/a5a7.png">
+    <link rel="stylesheet" href="../css/root.css">
+    <script src="../lib/theme.js"></script>
+    <style>
+        #gen-output {
+            overflow: auto;
+            text-align: center;
+        }
+
+        #ascii-image {
+            display: inline-block;
+            margin: 1vh 0;
+            font-family: Consolas, 'Courier New', Courier, monospace;
+            font-size: 5px;
+            font-weight: 900;
+            line-height: 1;
+            text-align: left;
+        }
+    </style>
+</head>
+
+<body>
+    <div id="page-container">
+        <div id="nav">
+            <a href="../index.html">
+                <div class="nav-main">a5a7</div>
+            </a>
+            <a href="../index.html#projects">
+                <div class="nav-button">Projects</div>
+            </a>
+            <a href="../articles/index.html">
+                <div class="nav-button">Articles</div>
+            </a>
+            <h1 class="nav-title">ASCII Art</h1>
+        </div>
+        <div id="gen-container">
+            <div id="gen-output">
+                <pre id="ascii-image" aria-label="Your camera as ASCII art"></pre>
+            </div>
+            <div id="gen-controls">
+                <button id="stop-start">Start camera</button>
+                <div class="status error" id="status" role="status"></div>
+                <label>Colors
+                    <select id="mode">
+                        <option value="color">Color</option>
+                        <option value="gray">Grayscale</option>
+                        <option value="plain">Plain text</option>
+                    </select>
+                </label>
+                <label>Detail: <output>5</output> pixels per character
+                    <input type="range" id="scale" min="2" max="16" value="5">
+                </label>
+                <label>Font size: <output>5</output> px
+                    <input type="range" id="font" min="3" max="16" value="5">
+                </label>
+                <label>Frame rate: <output>3</output> frames/s
+                    <input type="range" id="fps" min="1" max="30" value="3">
+                </label>
+                <label><input type="checkbox" id="invert"> Invert brightness</label>
+                <label><input type="checkbox" id="mirror" checked> Mirror</label>
+                <h3>Snapshot</h3>
+                <div class="row">
+                    <button id="copy">Copy text</button>
+                    <button id="download">Download PNG</button>
+                </div>
+            </div>
+        </div>
+        <video id="camera" autoplay playsinline muted hidden></video>
+    </div>
+    <script src="../lib/html.js"></script>
+    <script src="../js/ascii.js"></script>
+</body>
+
+</html>

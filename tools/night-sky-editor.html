@@ -1,0 +1,512 @@
+<!doctype html>
+<html lang="en">
+    <head>
+        <meta charset="utf-8" />
+        <title>Night sky editor</title>
+        <meta name="viewport" content="width=device-width,initial-scale=1" />
+        <meta
+            name="description"
+            content="A photo editor for night sky photos: removes vignetting and sky glow, brightens stars and erases satellite streaks."
+        />
+        <meta property="og:title" content="Night sky editor" />
+        <meta
+            property="og:description"
+            content="A photo editor for night sky photos: removes vignetting and sky glow, brightens stars and erases satellite streaks."
+        />
+        <meta property="og:image" content="https://a5a7.github.io/img/a5a7.png" />
+        <link rel="icon" href="../img/a5a7.png" />
+        <link rel="stylesheet" href="../css/root.css" />
+        <script src="../lib/theme.js"></script>
+        <style>
+            :root {
+                --bg: var(--white);
+                --pan: var(--white);
+                --up: var(--gray);
+                --line: var(--rule);
+                --ink: var(--black);
+                --dim: var(--muted);
+                --red: var(--muted);
+            }
+            * {
+                box-sizing: border-box;
+                min-width: 0;
+            }
+            html,
+            body {
+                height: 100%;
+            }
+            body {
+                margin: 0;
+                background: var(--bg);
+                color: var(--ink);
+                font:
+                    15px/1.4 var(--font-family),
+                    system-ui,
+                    sans-serif;
+                overflow: hidden;
+                display: grid;
+                grid-template: auto auto minmax(0, 1fr) auto/minmax(0, 1fr) 336px;
+            }
+            #nav {
+                grid-column: 1/-1;
+                line-height: normal;
+                position: relative;
+                z-index: 1;
+            }
+            button,
+            select {
+                font: inherit;
+                width: auto;
+                margin: 0;
+                min-height: 36px;
+                padding: 0 12px;
+            }
+            canvas {
+                margin: 0;
+                max-width: none;
+                max-height: none;
+                border: 0;
+                background: none;
+            }
+            [data-theme="dark"] canvas,
+            [data-theme="dark"] img {
+                filter: none;
+            }
+            button[aria-pressed="true"] {
+                background: var(--red);
+                color: var(--bg);
+            }
+            [hidden] {
+                display: none !important;
+            }
+            @media (pointer: coarse) {
+                button,
+                select {
+                    min-height: 44px;
+                }
+            }
+            @media (prefers-reduced-motion: reduce) {
+                *,
+                *::before,
+                *::after {
+                    animation: none !important;
+                    transition: none !important;
+                }
+            }
+            header {
+                grid-column: 1/-1;
+                display: flex;
+                flex-wrap: wrap;
+                gap: 6px;
+                align-items: center;
+                padding: 8px 16px;
+                background: var(--pan);
+                border-bottom: 1px solid var(--line);
+            }
+            #go {
+                margin-left: auto;
+                background: var(--ink);
+                color: var(--bg);
+                font-weight: 500;
+            }
+            #view {
+                position: relative;
+                overflow: hidden;
+                touch-action: none;
+                background: #0b0b0b;
+                cursor: grab;
+            }
+            #view.line {
+                cursor: crosshair;
+            }
+            #gl,
+            #ov {
+                position: absolute;
+                inset: 0;
+                width: 100%;
+                height: 100%;
+                display: block;
+            }
+            #ov {
+                pointer-events: none;
+            }
+            #ov .h {
+                pointer-events: all;
+            }
+            #msg {
+                position: absolute;
+                left: 16px;
+                bottom: 14px;
+                background: #000c;
+                color: #fff;
+                padding: 6px 12px;
+                border-radius: 6px;
+                pointer-events: none;
+                max-width: calc(100% - 32px);
+            }
+            #split {
+                position: absolute;
+                top: 0;
+                bottom: 0;
+                width: 44px;
+                margin-left: -22px;
+                cursor: ew-resize;
+                touch-action: none;
+                background: none;
+                border-radius: 0;
+                padding: 0;
+            }
+            #split::before {
+                content: "";
+                position: absolute;
+                left: 21px;
+                top: 0;
+                bottom: 0;
+                width: 2px;
+                background: #fff;
+            }
+            #split span {
+                position: absolute;
+                bottom: 52px;
+                font-size: 13px;
+                background: #000b;
+                color: #fff;
+                padding: 2px 8px;
+                border-radius: 4px;
+            }
+            #split span:first-child {
+                right: 28px;
+            }
+            #split span:last-child {
+                left: 28px;
+            }
+            #view.drop::after {
+                content: "Drop to open";
+                position: absolute;
+                inset: 12px;
+                border: 2px dashed #fff;
+                color: #fff;
+                display: grid;
+                place-items: center;
+                font-size: 24px;
+                background: #000a;
+            }
+            aside {
+                overflow-y: auto;
+                background: var(--pan);
+                padding: 12px 16px 28px;
+                border-left: 1px solid var(--line);
+            }
+            #hist {
+                width: 100%;
+                height: 76px;
+                display: block;
+                background: #101010;
+                border-radius: 6px;
+            }
+            aside section {
+                padding-top: 16px;
+            }
+            h2 {
+                font-size: 16px;
+                font-weight: 500;
+                margin: 0 0 6px;
+                display: flex;
+                justify-content: space-between;
+                align-items: center;
+            }
+            h2 button {
+                min-height: 28px;
+                font-size: 13px;
+                font-weight: 400;
+                background: none;
+                box-shadow: none;
+                color: var(--dim);
+                padding: 0 4px;
+            }
+            .chips {
+                display: grid;
+                grid-template-columns: repeat(3, minmax(0, 1fr));
+                gap: 6px;
+            }
+            .chips button {
+                padding: 0 4px;
+            }
+            .s {
+                display: grid;
+                grid-template-columns: minmax(0, 1fr) 58px;
+                align-items: center;
+                padding: 3px 0;
+            }
+            .s input[type="number"] {
+                margin: 0;
+                box-shadow: none;
+                font: inherit;
+                font-variant-numeric: tabular-nums;
+                background: none;
+                border: 0;
+                color: var(--ink);
+                text-align: right;
+                width: 58px;
+                appearance: textfield;
+                -moz-appearance: textfield;
+                padding: 2px;
+            }
+            .s input::-webkit-inner-spin-button {
+                display: none;
+            }
+            .s input[type="range"] {
+                grid-column: 1/-1;
+            }
+            input[type="range"] {
+                appearance: none;
+                -webkit-appearance: none;
+                width: 100%;
+                height: 24px;
+                margin: 0;
+                background: none;
+                cursor: pointer;
+            }
+            input[type="range"]::-webkit-slider-runnable-track {
+                height: 3px;
+                border-radius: 2px;
+                background: linear-gradient(90deg, var(--g, #555, #555));
+            }
+            input[type="range"]::-moz-range-track {
+                height: 3px;
+                border-radius: 2px;
+                background: linear-gradient(90deg, var(--g, #555, #555));
+            }
+            input[type="range"]::-webkit-slider-thumb {
+                -webkit-appearance: none;
+                width: 16px;
+                height: 16px;
+                margin-top: -6.5px;
+                border-radius: 50%;
+                background: var(--ink);
+                border: 0;
+            }
+            input[type="range"]::-moz-range-thumb {
+                width: 16px;
+                height: 16px;
+                border-radius: 50%;
+                background: var(--ink);
+                border: 0;
+            }
+            p {
+                margin: 4px 0 8px;
+                color: var(--dim);
+                font-size: 14px;
+            }
+            .row {
+                display: flex;
+                gap: 6px;
+                flex-wrap: wrap;
+                margin: 6px 0;
+            }
+            .row > * {
+                flex: 1 1 auto;
+            }
+            .ck {
+                display: flex;
+                width: auto;
+                gap: 8px;
+                align-items: center;
+                min-height: 36px;
+                cursor: pointer;
+            }
+            .ck input {
+                width: 18px;
+                height: 18px;
+                margin: 0;
+                padding: 0;
+                box-shadow: none;
+                accent-color: var(--red);
+            }
+            .it {
+                display: flex;
+                align-items: center;
+                justify-content: space-between;
+                gap: 8px;
+                padding: 4px 0;
+            }
+            footer {
+                display: flex;
+                gap: 8px;
+                align-items: center;
+                padding: 8px 16px;
+                background: var(--pan);
+                border-top: 1px solid var(--line);
+                overflow-x: auto;
+                grid-column: 1;
+            }
+            aside {
+                grid-row: 3/5;
+                grid-column: 2;
+            }
+            .th {
+                padding: 0;
+                height: 58px;
+                min-height: 58px;
+                width: 98px;
+                flex: none;
+                border-radius: 5px;
+                overflow: hidden;
+                opacity: 0.65;
+                background: #000;
+            }
+            .th canvas {
+                width: 100%;
+                height: 100%;
+                display: block;
+                object-fit: cover;
+            }
+            .th[aria-current="true"] {
+                opacity: 1;
+                box-shadow: inset 0 0 0 3px var(--ink);
+            }
+            .th[aria-current="true"] canvas {
+                padding: 3px;
+            }
+            footer .ck {
+                margin-left: auto;
+                flex: none;
+                font-size: 14px;
+            }
+            #add {
+                flex: none;
+            }
+            dialog {
+                background: var(--pan);
+                color: var(--ink);
+                border: 1px solid var(--line);
+                border-radius: 10px;
+                width: min(400px, calc(100vw - 32px));
+                padding: 20px;
+            }
+            dialog::backdrop {
+                background: #000a;
+            }
+            dialog img {
+                max-width: 100%;
+            }
+            @media (max-width: 760px) {
+                body {
+                    grid-template: auto auto minmax(0, 44fr) auto minmax(0, 56fr) / minmax(0, 1fr);
+                }
+                aside {
+                    grid-row: 5;
+                    grid-column: 1;
+                    border: 0;
+                }
+                footer {
+                    grid-row: 4;
+                }
+                header button {
+                    padding: 0 9px;
+                }
+                footer .ck {
+                    margin-left: 0;
+                }
+            }
+        </style>
+    </head>
+    <body>
+        <div id="nav">
+            <a href="../index.html">
+                <div class="nav-main">a5a7</div>
+            </a>
+            <a href="../index.html#projects">
+                <div class="nav-button">Projects</div>
+            </a>
+            <a href="../articles/index.html">
+                <div class="nav-button">Articles</div>
+            </a>
+            <h1 class="nav-title">Night sky editor</h1>
+        </div>
+        <header>
+            <button id="undo" title="Undo (Ctrl+Z)">Undo</button>
+            <button id="redo" title="Redo (Ctrl+Shift+Z)">Redo</button>
+            <button id="cmp" aria-pressed="false" title="Before and after (B). Hold Space for the original">
+                Compare
+            </button>
+            <button id="tcrop" aria-pressed="false" title="Crop (C)">Crop</button>
+            <button id="tline" aria-pressed="false" title="Remove streaks (S)">Streaks</button>
+            <button id="fit" title="Fit (0)">Fit</button>
+            <button id="one" title="Actual pixels (1)">100%</button>
+            <button id="go">Export</button>
+        </header>
+        <main id="view" aria-label="Photo">
+            <canvas id="gl"></canvas>
+            <svg id="ov"></svg>
+            <button id="split" aria-label="Before and after divider" hidden>
+                <span>Before</span>
+                <span>After</span>
+            </button>
+            <div id="msg" role="status">Add a night photo to begin</div>
+        </main>
+        <aside aria-label="Adjustments">
+            <canvas id="hist" aria-label="Histogram"></canvas>
+            <section id="pcrop" hidden>
+                <h2>Crop</h2>
+                <div class="chips" id="asp"></div>
+                <div id="sang"></div>
+                <div class="row">
+                    <button id="r90">Rotate 90°</button>
+                    <button id="flip">Mirror</button>
+                    <button id="rcrop">Reset crop</button>
+                </div>
+            </section>
+            <section id="pline" hidden>
+                <h2>Streaks</h2>
+                <p>
+                    Drag along a satellite or plane trail, end to end. The line snaps to the brightest path
+                    and is filled with nearby sky.
+                </p>
+                <div id="swid"></div>
+                <div id="lines"></div>
+            </section>
+            <section>
+                <h2>Looks</h2>
+                <div class="chips" id="looks"></div>
+            </section>
+            <div id="panels"></div>
+        </aside>
+        <footer>
+            <div id="film" style="display: flex; gap: 8px; flex: none"></div>
+            <button id="add">Add photos</button>
+            <input id="file" type="file" accept="image/*" multiple hidden />
+            <label
+                class="ck"
+                title="Slider changes and looks apply to every photo. Crop, streaks, trail repair, star brightness, glow detail and Milky Way protection stay separate."
+            >
+                <input type="checkbox" id="link" checked />
+                Edit all together
+            </label>
+        </footer>
+        <dialog id="dlg" aria-labelledby="dt">
+            <h2 id="dt">Export</h2>
+            <div class="row">
+                <select id="fmt" aria-label="Format">
+                    <option value="image/jpeg">JPEG</option>
+                    <option value="image/png">PNG</option>
+                </select>
+                <select id="size" aria-label="Size">
+                    <option value="0">Full size</option>
+                    <option value="3840">3840 px long edge</option>
+                    <option value="2048">2048 px long edge</option>
+                    <option value="1080">1080 px long edge</option>
+                </select>
+            </div>
+            <div id="sq"></div>
+            <p id="dinfo"></p>
+            <div class="row">
+                <button id="dx">Cancel</button>
+                <button id="dall">Save all</button>
+                <button id="ds" aria-pressed="true">Save</button>
+            </div>
+            <div id="dout"></div>
+        </dialog>
+        <script src="../js/night-sky-editor.js"></script>
+    </body>
+</html>

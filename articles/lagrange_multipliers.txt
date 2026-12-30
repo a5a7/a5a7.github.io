@@ -1,5 +1,5 @@
 Title: Understanding the Lagrangian in Lagrange Multipliers
-Date: 10/23/26
+Date: October 23, 2026
 Description: Informal approach to Lagrange multipliers.
 
 The rigorous treatment of Lagrange multipliers has already been carried out (see [Evan Chen's handout](https://web.evanchen.cc/handouts/LM/LM.pdf) for more details). The aim of this article is to provide an informal approach to Lagrange multipliers, particularly through the lens of an undergraduate taking a multivariable calculus course. 

@@ -5,9 +5,13 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="description" content="Watch Langton's ant and its multi-color variants build patterns on a grid.">
+    <meta property="og:title" content="Langton's Ant">
+    <meta property="og:description" content="Watch Langton's ant and its multi-color variants build patterns on a grid.">
+    <meta property="og:image" content="https://a5a7.github.io/img/a5a7.png">
     <title>Langton's Ant</title>
     <link rel="icon" href="../img/a5a7.png">
     <link rel="stylesheet" href="../css/root.css">
+    <script src="../lib/theme.js"></script>
 </head>
 
 <body>
@@ -22,16 +26,28 @@
             <a href="../articles/index.html">
                 <div class="nav-button">Articles</div>
             </a>
-        </div>
-        <div id="page-header">
-            <h2 id="title">Langton's Ant</h2>
+            <h1 class="nav-title">Langton's Ant</h1>
         </div>
         <div id="gen-container">
             <div id="gen-output"></div>
             <form id="gen-controls">
+                <label>Preset
+                    <select id="preset">
+                        <option value="RL">RL: Langton's ant, builds a highway</option>
+                        <option value="RLR">RLR: grows chaotically</option>
+                        <option value="LLRR">LLRR: grows symmetrically</option>
+                        <option value="LRRRRRLLR">LRRRRRLLR: fills a square</option>
+                        <option value="LLRRRLRLRLLR">LLRRRLRLRLLR: a winding highway</option>
+                        <option value="RRLLLRLLLRRR">RRLLLRLLLRRR: a growing triangle</option>
+                        <option value="">Custom</option>
+                    </select>
+                </label>
                 <label>Rule (L and R turns, one per color)
                     <input type="text" id="rule" value="RL" required pattern="[LRlr]{2,}"
                         title="Two or more of L and R, like RL or LLRR">
+                </label>
+                <label>Size (cells across)
+                    <input type="number" id="size" min="20" max="300" value="150" required>
                 </label>
                 <button type="submit">Restart</button>
                 <div class="row">
@@ -41,8 +57,10 @@
                 <label>Speed: <output>3000</output> steps/s
                     <input type="range" id="speed" min="10" max="10000" step="10" value="3000">
                 </label>
+                <label><input type="checkbox" id="wrap"> Wrap around the edges</label>
+                <div id="steps"></div>
                 <div class="status" id="status" role="status"></div>
-                <div>Don't know any rules? Check the <a href="https://en.wikipedia.org/wiki/Langton%27s_ant">Wikipedia</a>.</div>
+                <div>More rules are on <a href="https://en.wikipedia.org/wiki/Langton%27s_ant">Wikipedia</a>.</div>
             </form>
         </div>
     </div>

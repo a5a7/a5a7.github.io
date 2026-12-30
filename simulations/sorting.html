@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Sixteen sorting algorithms, animated, with comparisons and writes counted.">
+    <meta property="og:title" content="Sorting Algorithms">
+    <meta property="og:description" content="Sixteen sorting algorithms, animated, with comparisons and writes counted.">
+    <meta property="og:image" content="https://a5a7.github.io/img/a5a7.png">
+    <title>Sorting Algorithms</title>
+    <link rel="icon" href="../img/a5a7.png">
+    <link rel="stylesheet" href="../css/root.css">
+    <script src="../lib/theme.js"></script>
+</head>
+
+<body>
+    <div id="page-container">
+        <div id="nav">
+            <a href="../index.html">
+                <div class="nav-main">a5a7</div>
+            </a>
+            <a href="../index.html#projects">
+                <div class="nav-button">Projects</div>
+            </a>
+            <a href="../articles/index.html">
+                <div class="nav-button">Articles</div>
+            </a>
+            <h1 class="nav-title">Sorting Algorithms</h1>
+        </div>
+        <div id="gen-container">
+            <div id="gen-output"></div>
+            <div id="gen-controls">
+                <label>Algorithm
+                    <select id="algorithm">
+                        <option value="bubble">Bubble sort, O(n²)</option>
+                        <option value="cocktail">Cocktail shaker sort, O(n²)</option>
+                        <option value="gnome">Gnome sort, O(n²)</option>
+                        <option value="comb">Comb sort, O(n²)</option>
+                        <option value="exchange">Exchange sort, O(n²)</option>
+                        <option value="oddeven">Odd–even sort, O(n²)</option>
+                        <option value="insertion">Insertion sort, O(n²)</option>
+                        <option value="selection">Selection sort, O(n²)</option>
+                        <option value="shell">Shell sort, O(n²) but fast in practice</option>
+                        <option value="quick">Quicksort, O(n log n) on average</option>
+                        <option value="merge">Merge sort, O(n log n)</option>
+                        <option value="heap">Heapsort, O(n log n)</option>
+                        <option value="patience">Patience sort, O(n log n)</option>
+                        <option value="bitonic">Bitonic sort, O(n log² n)</option>
+                        <option value="radix">Radix sort, O(nk)</option>
+                        <option value="counting">Counting sort, O(n + k)</option>
+                    </select>
+                </label>
+                <div class="row">
+                    <button id="play">Play</button>
+                    <button id="step">Step</button>
+                </div>
+                <label>Speed: <output>250</output> steps/s
+                    <input type="range" id="speed" min="10" max="5000" step="10" value="250">
+                </label>
+                <div id="counts"></div>
+                <h3>Array</h3>
+                <label>Size: <output>100</output>
+                    <input type="range" id="size" min="10" max="400" value="100">
+                </label>
+                <label>Order
+                    <select id="order">
+                        <option value="random">Random</option>
+                        <option value="nearly">Nearly sorted</option>
+                        <option value="reversed">Reversed</option>
+                        <option value="few">Few unique values</option>
+                    </select>
+                </label>
+                <button id="shuffle">New array</button>
+                <h3>Display</h3>
+                <label>Style
+                    <select id="style">
+                        <option value="bars">Bars</option>
+                        <option value="dots">Dots</option>
+                    </select>
+                </label>
+                <label><input type="checkbox" id="sound"> Sound</label>
+            </div>
+        </div>
+    </div>
+    <script src="../lib/html.js"></script>
+    <script src="../lib/canvas.js"></script>
+    <script src="../lib/sound.js"></script>
+    <script src="../lib/loop.js"></script>
+    <script src="../js/sorting.js"></script>
+</body>
+
+</html>

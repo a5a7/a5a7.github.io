@@ -21,27 +21,29 @@
     --red: #ff1414;
 }
 
-@media (prefers-color-scheme: dark) {
-    :root {
-        --black: #e8e6e3;
-        --white: #16161a;
-        --gray: #22222a;
-        --darkgray: #ffffff33;
-        --muted: #9a9a9a;
-        --rule: #2e2e33;
-        --scrollbar: #3c3c45;
-        --scrollbar-hover: #585866;
-        --box-shadow-classic: 0 0 1px 1px #ffffff26;
-        --box-shadow-image: 0 0 1px 2px #00000026;
-        --box-shadow-light-input: 0px 0px 1px 1px #ffffff1f;
-        --box-shadow-light: 0px 0px 1px 1px #ffffff1f;
-        --box-shadow-hover: 0 0 1px 1px #ffffff5c;
-        --box-shadow-bottom: 0 1px 1px 0px #ffffff26;
-    }
-    /* flips light and dark; the hue-rotate turns the colors back, so red stays red */
-    img, canvas {
-        filter: invert(92%) hue-rotate(180deg);
-    }
+/* lib/theme.js sets data-theme from the saved choice or the system setting */
+:root[data-theme="dark"] {
+    color-scheme: dark;
+    --black: #e8e6e3;
+    --white: #16161a;
+    --gray: #22222a;
+    --darkgray: #ffffff33;
+    --muted: #9a9a9a;
+    --rule: #2e2e33;
+    --scrollbar: #3c3c45;
+    --scrollbar-hover: #585866;
+    --box-shadow-classic: 0 0 1px 1px #ffffff26;
+    --box-shadow-image: 0 0 1px 2px #00000026;
+    --box-shadow-light-input: 0px 0px 1px 1px #ffffff1f;
+    --box-shadow-light: 0px 0px 1px 1px #ffffff1f;
+    --box-shadow-hover: 0 0 1px 1px #ffffff5c;
+    --box-shadow-bottom: 0 1px 1px 0px #ffffff26;
+}
+
+/* flips light and dark; the hue-rotate turns the colors back, so red stays red */
+[data-theme="dark"] img,
+[data-theme="dark"] canvas {
+    filter: invert(92%) hue-rotate(180deg);
 }
 
 html {
@@ -49,9 +51,22 @@ html {
 }
 
 #nav {
+    position: relative;
     box-shadow: var(--box-shadow-classic);
     display: flex;
     padding: 0.5vh 5vw;
+}
+
+/* the page's name, centered in the bar whatever sits on either side */
+.nav-title {
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    transform: translate(-50%, -50%);
+    margin: 0;
+    font-size: 20px;
+    font-weight: 500;
+    white-space: nowrap;
 }
 
 #nav> :nth-child(2) {
@@ -75,10 +90,19 @@ html {
     padding-left: 1vh;
 }
 
+#theme-toggle {
+    display: flex;
+    align-items: center;
+    width: auto;
+    margin: 0;
+    padding: 0 1vh 0 15px;
+    color: var(--black);
+    background: none;
+    box-shadow: none;
+}
+
 .main-container {
     padding: 5vh 5vw;
-    /* margin: 0 5vw; */
-    width: 90vw;
     display: flex;
     box-shadow: var(--box-shadow-bottom);
 }
@@ -123,24 +147,6 @@ hr {
 a {
     text-decoration: none;
     color: var(--black);
-}
-
-#page-header {
-    flex: 0 1 auto;
-    display: flex;
-    box-shadow: var(--box-shadow-bottom);
-    align-items: center;
-    z-index: 1;
-}
-
-#title {
-    color: var(--black);
-    font-size: 30px;
-    flex-grow: 1;
-    text-align: center;
-    font-weight: 600;
-    margin: 0 0 1px 0;
-    padding: 5vh 0;
 }
 
 .tile-container {
@@ -212,7 +218,8 @@ a {
 .text {
     text-align: center;
     font-weight: 400;
-    margin: 0vh 0 3vh 0;
+    margin: 4vh 0 3vh 0;
+    padding: 0 5vw;
 }
 
 .container {
@@ -250,42 +257,6 @@ html {
 
 ::-webkit-scrollbar-corner {
     background: transparent;
-}
-
-#output-container {
-    background-color: var(--white);
-    width: 60vw;
-    height: 60vh;
-    z-index: 4;
-    word-wrap: break-word;
-    word-break: break-all;
-    padding: 20px;
-    border-radius: 20px;
-    overflow: auto;
-    font-family: attr(font);
-}
-
-#output-container #output-title {
-    color: var(--black);
-    font-size: 18px;
-    font-weight: 500;
-}
-
-#output-container #output-close {
-    border: 0;
-    font-size: 18px;
-    float: right;
-    color: red;
-    font-weight: 600;
-    background-color: transparent;
-}
-
-#shadow {
-    position: fixed;
-    z-index: 3;
-    width: 100vw;
-    height: 100vh;
-    background-color: #0000005f;
 }
 
 .input-group {
@@ -360,13 +331,6 @@ input[type="range"] {
     font-size: 15px;
 }
 
-.center {
-    position: fixed;
-    top: 50%;
-    left: 50%;
-    transform: translate(-50%, -50%);
-}
-
 video,
 canvas {
     display: block;
@@ -430,6 +394,25 @@ canvas.grid {
     text-decoration: underline;
 }
 
+/* titles that group the controls, e.g. Draw, Grid */
+#gen-controls h3 {
+    font-size: 12px;
+    font-weight: 500;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    color: var(--muted);
+    margin: 22px 0 0;
+}
+
+#gen-controls input[type="checkbox"] {
+    display: inline-block;
+    width: auto;
+    margin: 0 6px 0 0;
+    box-shadow: none;
+    vertical-align: middle;
+    accent-color: var(--muted);
+}
+
 /* buttons side by side, e.g. Play / Step / Clear */
 #gen-controls .row {
     display: flex;
@@ -475,6 +458,20 @@ canvas.grid {
 
     #gen-container {
         flex-direction: column;
+    }
+
+    /* no room between the links, so the title takes its own row inside the bar */
+    #nav {
+        flex-wrap: wrap;
+    }
+
+    .nav-title {
+        position: static;
+        transform: none;
+        order: 1;
+        flex-basis: 100%;
+        text-align: center;
+        padding-bottom: 8px;
     }
 }
 

@@ -5,9 +5,13 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="description" content="Generate random mazes and download them as PNG images.">
+    <meta property="og:title" content="Maze Generator">
+    <meta property="og:description" content="Generate random mazes and download them as PNG images.">
+    <meta property="og:image" content="https://a5a7.github.io/img/a5a7.png">
     <title>Maze Generator</title>
     <link rel="icon" href="../img/a5a7.png">
     <link rel="stylesheet" href="../css/root.css">
+    <script src="../lib/theme.js"></script>
 </head>
 
 <body>
@@ -22,26 +26,45 @@
             <a href="../articles/index.html">
                 <div class="nav-button">Articles</div>
             </a>
-        </div>
-        <div id="page-header">
-            <h2 id="title">Maze Generator</h2>
+            <h1 class="nav-title">Maze Generator</h1>
         </div>
         <div id="gen-container">
             <div id="gen-output"></div>
             <form id="gen-controls">
+                <label>Algorithm
+                    <select id="algorithm">
+                        <option value="backtracker">Recursive backtracker</option>
+                        <option value="prim">Prim's</option>
+                        <option value="kruskal">Kruskal's</option>
+                        <option value="wilson">Wilson's</option>
+                        <option value="eller">Eller's</option>
+                        <option value="binaryTree">Binary tree</option>
+                    </select>
+                </label>
                 <label>Rows
                     <input type="number" id="rows" min="2" max="200" value="20" required>
                 </label>
                 <label>Columns
                     <input type="number" id="cols" min="2" max="200" value="20" required>
                 </label>
+                <label><input type="checkbox" id="animate"> Watch it being carved</label>
                 <button type="submit">Create</button>
+                <label><input type="checkbox" id="solution"> Show the solution</label>
                 <button type="button" id="download">Download</button>
+                <h3>Carving</h3>
+                <div class="row">
+                    <button type="button" id="play">Play</button>
+                    <button type="button" id="step">Step</button>
+                </div>
+                <label>Speed: <output>200</output> steps/s
+                    <input type="range" id="speed" min="10" max="2000" step="10" value="200">
+                </label>
             </form>
         </div>
     </div>
     <script src="../lib/canvas.js"></script>
     <script src="../lib/html.js"></script>
+    <script src="../lib/loop.js"></script>
     <script src="../js/maze.js"></script>
 </body>
 

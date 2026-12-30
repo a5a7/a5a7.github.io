@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="A boids flocking simulation: separation, alignment and cohesion.">
+    <meta property="og:title" content="Flocking">
+    <meta property="og:description" content="A boids flocking simulation: separation, alignment and cohesion.">
+    <meta property="og:image" content="https://a5a7.github.io/img/a5a7.png">
+    <title>Flocking</title>
+    <link rel="icon" href="../img/a5a7.png">
+    <link rel="stylesheet" href="../css/root.css">
+    <script src="../lib/theme.js"></script>
+</head>
+
+<body>
+    <div id="page-container">
+        <div id="nav">
+            <a href="../index.html">
+                <div class="nav-main">a5a7</div>
+            </a>
+            <a href="../index.html#projects">
+                <div class="nav-button">Projects</div>
+            </a>
+            <a href="../articles/index.html">
+                <div class="nav-button">Articles</div>
+            </a>
+            <h1 class="nav-title">Flocking</h1>
+        </div>
+        <div id="gen-container">
+            <div id="gen-output"></div>
+            <div id="gen-controls">
+                <div class="row">
+                    <button id="play">Play</button>
+                    <button id="step">Step</button>
+                    <button id="reset">Reset</button>
+                </div>
+                <label>Speed: <output>100</output> steps/s
+                    <input type="range" id="speed" min="1" max="200" value="100">
+                </label>
+                <label>Boids: <output>150</output>
+                    <input type="range" id="boids" min="0" max="500" value="150">
+                </label>
+                <h3>Separation</h3>
+                <label>Strength: <output>0.1</output>
+                    <input type="range" id="separationFactor" min="0" max="0.3" step="0.005" value="0.1">
+                </label>
+                <label>Radius: <output>10</output>
+                    <input type="range" id="separationRange" min="0" max="50" step="1" value="10">
+                </label>
+                <h3>Alignment</h3>
+                <label>Strength: <output>0.075</output>
+                    <input type="range" id="alignmentFactor" min="0" max="0.3" step="0.005" value="0.075">
+                </label>
+                <label>Radius: <output>50</output>
+                    <input type="range" id="alignmentRange" min="0" max="150" step="1" value="50">
+                </label>
+                <h3>Cohesion</h3>
+                <label>Strength: <output>0.004</output>
+                    <input type="range" id="cohesionFactor" min="0" max="0.02" step="0.0005" value="0.004">
+                </label>
+                <label>Radius: <output>50</output>
+                    <input type="range" id="cohesionRange" min="0" max="150" step="1" value="50">
+                </label>
+                <h3>Movement</h3>
+                <label>Min speed: <output>2</output>
+                    <input type="range" id="minSpeed" min="0.5" max="5" step="0.5" value="2">
+                </label>
+                <label>Max speed: <output>5</output>
+                    <input type="range" id="maxSpeed" min="1" max="10" step="0.5" value="5">
+                </label>
+                <label>Edges
+                    <select id="edges">
+                        <option value="turn">Turn back</option>
+                        <option value="wrap">Wrap around</option>
+                    </select>
+                </label>
+                <label>Pointer
+                    <select id="pointer">
+                        <option value="repel">Scares the flock</option>
+                        <option value="attract">Attracts the flock</option>
+                        <option value="none">Does nothing</option>
+                    </select>
+                </label>
+                <label><input type="checkbox" id="trails"> Trails</label>
+            </div>
+        </div>
+    </div>
+    <script src="../lib/canvas.js"></script>
+    <script src="../lib/html.js"></script>
+    <script src="../lib/loop.js"></script>
+    <script src="../js/flocking.js"></script>
+</body>
+
+</html>

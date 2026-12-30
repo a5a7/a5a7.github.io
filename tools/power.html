@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Compute very large integer powers with binary exponentiation.">
+    <meta property="og:title" content="Powers">
+    <meta property="og:description" content="Compute very large integer powers with binary exponentiation.">
+    <meta property="og:image" content="https://a5a7.github.io/img/a5a7.png">
+    <title>Powers</title>
+    <link rel="icon" href="../img/a5a7.png">
+    <link rel="stylesheet" href="../css/root.css">
+    <script src="../lib/theme.js"></script>
+    <style>
+        #output {
+            color: var(--black);
+            background-color: var(--white);
+            width: min(60vw, 800px);
+            max-height: 60vh;
+            padding: 20px;
+            border: 0;
+            border-radius: 20px;
+            box-shadow: var(--box-shadow-classic);
+        }
+
+        #output::backdrop {
+            background-color: #0000005f;
+        }
+
+        #output-title {
+            display: flex;
+            align-items: center;
+            font-size: 18px;
+            font-weight: 500;
+        }
+
+        #output-title span {
+            flex: 1;
+        }
+
+        #output-title button {
+            width: auto;
+            margin: 0 0 0 8px;
+        }
+
+        #output-close {
+            font-size: 18px;
+            font-weight: 600;
+            color: var(--muted);
+            background-color: transparent;
+            box-shadow: none;
+        }
+
+        #result {
+            word-break: break-all;
+            margin-top: 12px;
+        }
+
+        #digits,
+        #scientific {
+            color: var(--muted);
+            font-size: 14px;
+        }
+    </style>
+</head>
+
+<body>
+    <div id="nav">
+        <a href="../index.html">
+            <div class="nav-main">a5a7</div>
+        </a>
+        <a href="../index.html#projects">
+            <div class="nav-button">Projects</div>
+        </a>
+        <a href="../articles/index.html">
+            <div class="nav-button">Articles</div>
+        </a>
+        <h1 class="nav-title">Powers</h1>
+    </div>
+    <div class="text">Basically, if you want to spam your friend with insanely large powers.</div>
+    <form class="input-group" id="power-form">
+        <div class="input-title">Feel the <span class="emph">Power</span></div>
+        <input type="text" inputmode="numeric" placeholder="Base (a)" aria-label="Base (a)" id="base" required>
+        <input type="text" inputmode="numeric" placeholder="Exponent (b)" aria-label="Exponent (b)" id="exponent" required>
+        <button type="submit" id="calculate">Calculate</button>
+        <div class="error" id="error" role="status"></div>
+    </form>
+    <dialog id="output">
+        <div id="output-title">
+            <span><span id="power-base"></span><sup id="power-exponent"></sup> =</span>
+            <button id="copy">Copy</button>
+            <button id="output-close" aria-label="Close">&times;</button>
+        </div>
+        <div id="digits"></div>
+        <div id="scientific">&approx; <span id="mantissa"></span> &times; 10<sup id="magnitude"></sup></div>
+        <div id="result"></div>
+    </dialog>
+    <script src="../lib/html.js"></script>
+    <script src="../js/power.js"></script>
+</body>
+
+</html>
