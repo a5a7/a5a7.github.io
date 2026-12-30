@@ -100,12 +100,13 @@ HTML.ID("solve").addEventListener("click", (e) => {
             if (val == "") continue;
             val = parseInt(val);
             if (val > 9 || val < 1){
-                alert("Error: Values should be between 1 and 9.");
+                HTML.ID("status").textContent = "Values should be between 1 and 9.";
                 return;
             }
             join[i*9+j] = val;
         }
     }
+    HTML.ID("status").textContent = "";
     var s = new Sudoku(join.join(""));
     s.solve();
     for (var i = 0; i < 9; i++){

@@ -4,30 +4,40 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Generate random mazes and download them as PNG images.">
     <title>Maze Generator</title>
+    <link rel="icon" href="../img/a5a7.png">
     <link rel="stylesheet" href="../css/root.css">
-    <style>
-        img, canvas {
-            filter: invert(0%);
-        }
-    </style>
 </head>
 
 <body>
     <div id="page-container">
+        <div id="nav">
+            <a href="../index.html">
+                <div class="nav-main">a5a7</div>
+            </a>
+            <a href="../index.html#projects">
+                <div class="nav-button">Projects</div>
+            </a>
+            <a href="../articles/index.html">
+                <div class="nav-button">Articles</div>
+            </a>
+        </div>
         <div id="page-header">
-            <div id="website-left"><a href="../index.html">Home</a></div>
             <h2 id="title">Maze Generator</h2>
-            <div id="website-right">a5a7</div>
         </div>
         <div id="gen-container">
             <div id="gen-output"></div>
-            <div id="gen-controls">
-                <input type="number" id="rows" placeholder="Number of rows">
-                <input type="number" id="cols" placeholder="Number of columns">
-                <input type="submit" value="Create" id="create">
-                <input type="button" value="Download" id="download">
-            </div>
+            <form id="gen-controls">
+                <label>Rows
+                    <input type="number" id="rows" min="2" max="200" value="20" required>
+                </label>
+                <label>Columns
+                    <input type="number" id="cols" min="2" max="200" value="20" required>
+                </label>
+                <button type="submit">Create</button>
+                <button type="button" id="download">Download</button>
+            </form>
         </div>
     </div>
     <script src="../lib/canvas.js"></script>

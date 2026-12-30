@@ -62,7 +62,7 @@ class MazeCanvas{
         this.c.grid = this.m.board;
         this.c.canvas.style.width = `${sizes[0]}px`;
         this.c.canvas.style.width = `${sizes[1]}px`;
-        this.c.Init("gen-output");
+        this.c.Init("gen-output", "Maze");
         this.c.MapColor(0, "#fff");
         this.c.MapColor(1, "#000");
         this.c.DrawGrid();
@@ -71,12 +71,19 @@ class MazeCanvas{
 
 var current = null;
 
-HTML.ID("create").addEventListener("click", () => {
+function create(){
     if (current != null){
         current.c.Remove();
     }
     current = new MazeCanvas(HTML.Value("cols"), HTML.Value("rows"));
+}
+
+HTML.ID("gen-controls").addEventListener("submit", (e) => {
+    e.preventDefault();
+    create();
 });
+
+create();
 
 HTML.ID("download").addEventListener("click", () => {
     var a = document.createElement("a");

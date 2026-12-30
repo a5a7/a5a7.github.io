@@ -62,6 +62,7 @@ class Turtle{
         this.currentX = 0;
         this.currentY = 0;
         this.currentAngle = 0;
+        this.problem = ""; // the last bad command, shown under the controls
     }
     Move(length){
         this.currentX += length*Math.sin(this.currentAngle * Math.PI/180);
@@ -85,13 +86,13 @@ class Turtle{
         command = command.split(" ");
         if (command[0] == "draw"){
             if (isNaN(parseInt(command[1]))){
-                console.log("Not a Number for second argument.");
+                this.problem = `Expected a number after "draw".`;
                 return;
             }
             this.Draw(parseInt(command[1]));
         }else if (command[0] == "rotate"){
             if (isNaN(parseInt(command[1]))){
-                console.log("Not a Number for second argument.");
+                this.problem = `Expected a number after "rotate".`;
                 return;
             }
             this.Rotate(parseInt(command[1]));
@@ -102,7 +103,7 @@ class Turtle{
         }else if (command[0] == "nothing"){
             // do nothing... //
         }else{
-            console.log("Don't know what this is...");
+            this.problem = `Unknown command "${command.join(" ")}".`;
         }
     }
 }
@@ -206,19 +207,25 @@ var textarea = document.getElementsByTagName('textarea')[0];
 textarea.addEventListener("input", () => resizeTextarea(textarea));
 resizeTextarea(textarea);
 
-document.getElementById("submit").addEventListener("click", (e) => {
+document.getElementById("gen-controls").addEventListener("submit", (e) => {
+    e.preventDefault();
+    var status = document.getElementById("status");
     var script = document.getElementById("lsystem-input").value;
     var iterate = document.getElementById("iterations").value;
-    if (!iterate) iterate = 3;
-    var lsys = parseLSystems(script);
-    lsys.Initialize();
-    lsys.Execute(lsys.Iterate(lsys.start, iterate));
-    depictTurtle(lsys.turtle);
+    try {
+        var lsys = parseLSystems(script);
+        lsys.Initialize();
+        lsys.Execute(lsys.Iterate(lsys.start, iterate));
+        depictTurtle(lsys.turtle);
+        status.textContent = lsys.turtle.problem;
+    } catch (err) {
+        status.textContent = "Couldn't draw this system: " + err.message;
+    }
 });
 
 var lsys = parseLSystems(text);
 
-canvas.Init("gen-output");
+canvas.Init("gen-output", "L-system drawing");
 
 lsys.Initialize();
 lsys.Execute(lsys.Iterate(lsys.start, 6));

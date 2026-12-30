@@ -1,31 +1,58 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
     <meta charset="UTF-8">
-    <meta http-equiv="X-UA-Compatible" content="IE=edge">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Ten sorting algorithms, animated.">
     <title>Sorting Algorithms</title>
+    <link rel="icon" href="../img/a5a7.png">
+    <link rel="stylesheet" href="../css/root.css">
 </head>
+
 <body>
-    <select id="choice">
-        <option value="bubble">Bubble Sort (O(n^2))</option>
-        <option value="cocktail">Cocktail Shaker Sort</option>
-        <option value="gnome">Gnome Sort</option>
-        <option value="comb">Comb Sort</option>
-        <option value="exchange">Exchange Sort</option>
-        <option value="oddeven">Odd Even Sort</option>
-        <option value="insertion">Insertion Sort</option>
-        <option value="shell">Shell Sort</option>
-        <option value="selection">Selection Sort</option>
-        <option value="patience">Patience Sorting</option>
-    </select>
-    <button id="shuffle">Shuffle</button>
-    <button id="sort">Sort</button>
-    <button id="style">Style</button>
-    <br>
+    <div id="page-container">
+        <div id="nav">
+            <a href="../index.html">
+                <div class="nav-main">a5a7</div>
+            </a>
+            <a href="../index.html#projects">
+                <div class="nav-button">Projects</div>
+            </a>
+            <a href="../articles/index.html">
+                <div class="nav-button">Articles</div>
+            </a>
+        </div>
+        <div id="page-header">
+            <h2 id="title">Sorting Algorithms</h2>
+        </div>
+        <div id="gen-container">
+            <div id="gen-output"></div>
+            <div id="gen-controls">
+                <label>Algorithm
+                    <select id="choice">
+                        <option value="bubble">Bubble Sort (O(n^2))</option>
+                        <option value="cocktail">Cocktail Shaker Sort</option>
+                        <option value="gnome">Gnome Sort</option>
+                        <option value="comb">Comb Sort</option>
+                        <option value="exchange">Exchange Sort</option>
+                        <option value="oddeven">Odd Even Sort</option>
+                        <option value="insertion">Insertion Sort</option>
+                        <option value="shell">Shell Sort</option>
+                        <option value="selection">Selection Sort</option>
+                        <option value="patience">Patience Sorting</option>
+                    </select>
+                </label>
+                <button id="shuffle">Shuffle</button>
+                <button id="sort">Sort</button>
+                <button id="style">Style</button>
+            </div>
+        </div>
+    </div>
     <script src="../lib/html.js"></script>
     <script src="../lib/canvas.js"></script>
     <script src="../lib/sound.js"></script>
     <script src="../js/sorting.js"></script>
 </body>
+
 </html>

@@ -1,10 +1,7 @@
 var size = 30;
-var started = false;
-var mousedown = false;
-var choice = 1;
+var paint = null; // the state a drag paints, null when not drawing
 var g = new GridCanvas(450, 450, size, size);
-g.Init("gen-output");
-g.DrawLines();
+g.Init("gen-output", "Game of Life grid");
 g.MapColor(0, "#fff");
 g.MapColor(1, "#000");
 
@@ -37,42 +34,34 @@ function Next(){
     g.grid = gr;
 }
 
-g.canvas.addEventListener("mousedown", (e) => {
-    mousedown = true;
-    var gridY = Math.floor(e.offsetX/(450/size));
-    var gridX = Math.floor(e.offsetY/(450/size));
-    g.grid[gridX][gridY] = choice;
-    g.ClearCanvas();
+function Draw(){
     g.DrawGrid();
     g.DrawLines();
+}
+
+// the first cell flips, and the rest of the drag paints what it flipped to
+g.canvas.addEventListener("pointerdown", (e) => {
+    var [row, col] = g.CellAt(e);
+    paint = 1 - g.grid[row][col];
+    g.canvas.setPointerCapture(e.pointerId);
+    g.grid[row][col] = paint;
+    Draw();
 });
 
-g.canvas.addEventListener("mouseup", () => {mousedown = false;});
-
-g.canvas.addEventListener("mousemove", (e) => {
-    if (mousedown){
-        var gridY = Math.floor(e.offsetX/(450/size));
-        var gridX = Math.floor(e.offsetY/(450/size));
-        g.grid[gridX][gridY] = choice;
-        g.ClearCanvas();
-        g.DrawGrid();
-        g.DrawLines();
-    }
+g.canvas.addEventListener("pointermove", (e) => {
+    if (paint == null) return;
+    var [row, col] = g.CellAt(e);
+    g.grid[row][col] = paint;
+    Draw();
 });
 
-HTML.ID("color").addEventListener("click", () => {
-    choice = HTML.ID("color").checked ? 0 : 1;
+g.canvas.addEventListener("pointerup", () => {paint = null;});
+g.canvas.addEventListener("pointercancel", () => {paint = null;});
+
+HTML.ID("clear").addEventListener("click", () => {
+    g.grid = g.grid.map((row) => row.map(() => 0));
+    Draw();
 });
 
-HTML.ID("simulate").addEventListener("click", () => {
-    started = !started;
-});
-
-setInterval(() => {
-    if (started){
-        Next();
-        g.ClearCanvas();
-        g.DrawGrid();
-        g.DrawLines();
-    }
-}, 500);
+new Loop(Next, Draw);
+Draw();

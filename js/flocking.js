@@ -1,6 +1,6 @@
 var width = 500, height = 400;
 var ca = new Canvas(width, height);
-ca.Init("gen-output");
+ca.Init("gen-output", "Flock of boids");
 
 var boids = [];
 var cohesionAlignmentRange = 50;
@@ -92,18 +92,23 @@ class Boid{
     }
 }
 
-setInterval(() => {
-    ca.ClearCanvas();
+function Step(){
     for (var x of boids){
         x.CalculateNext();
     }
     for (var x of boids){
         x.MoveNext();
+    }
+}
+
+function Draw(){
+    ca.ClearCanvas();
+    for (var x of boids){
         x.Draw();
     }
-}, 10);
+}
 
-HTML.ID("simulate").addEventListener("click", () => {
+function SetCount(){
     var number = HTML.Value("boids");
     while (number > boids.length){
         boids.push(new Boid());
@@ -111,4 +116,9 @@ HTML.ID("simulate").addEventListener("click", () => {
     while (boids.length > number){
         boids.pop();
     }
-}); 
+    Draw();
+}
+
+HTML.ID("boids").addEventListener("input", SetCount);
+SetCount();
+new Loop(Step, Draw).Play();

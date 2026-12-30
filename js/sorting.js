@@ -3,7 +3,7 @@ var interval = 4;
 var sortOccuring = false;
 var canvas = new GridCanvas(500, 500, number, number);
 var current = [];
-canvas.Init();
+canvas.Init("gen-output", "Bars being sorted");
 canvas.MapColor(0, "#000");
 canvas.MapColor(1, "#fff");
 canvas.MapColor(-1, "#f00");
